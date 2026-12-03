@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#ff8fc0">
+<title>خطة جوجو</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@600;800&family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff3f8;--card:#fffdfe;--ink:#4a2540;--mute:#94708a;--main:#e84b8f;--gold:#8f55d8;--soft:#ffe4f0;--ok:#22987a;--bad:#d6334f;--line:#f6cfe0}
+@media (prefers-color-scheme:dark){:root{--bg:#25121f;--card:#341a2d;--ink:#ffeaf4;--mute:#cfaac2;--main:#ff8fc0;--gold:#c9a8ff;--soft:#47233b;--ok:#6fe0bd;--bad:#ff8aa0;--line:#5b3350}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{background:var(--bg);overflow-x:hidden}
+body{margin:0;color:var(--ink);font-family:Cairo,"Segoe UI",Tahoma,sans-serif;line-height:1.7;padding-bottom:92px;overflow-x:hidden;min-height:100vh;
+ background:radial-gradient(60% 40% at 15% 0%,var(--soft),transparent 70%),radial-gradient(50% 35% at 100% 100%,rgba(181,123,240,.22),transparent 70%),var(--bg);background-attachment:fixed}
+/* splash */
+#splash{position:fixed;inset:0;z-index:100;display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 40%,#ffb6d6,#c7a3ff 75%);color:#fff;transition:opacity .8s,transform .8s,visibility .8s;cursor:pointer}
+#splash.hide{opacity:0;transform:scale(1.15);visibility:hidden}
+#splash h1{font-family:"Baloo Bhaijaan 2",Cairo,sans-serif;font-size:6rem;margin:0;line-height:1.1;background:linear-gradient(110deg,#fff 20%,#ffe3f1 40%,#fff 60%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 2.2s linear infinite,zoomin 1.4s cubic-bezier(.2,.9,.2,1) both}
+#splash p{margin:6px 0 0;letter-spacing:1px;opacity:0;animation:fadeup 1s .9s forwards;color:#fff}
+#splash .ln{width:0;height:2px;background:#fff;margin-top:14px;animation:ln 1.3s .5s forwards}
+@keyframes ln{to{width:140px}}
+@keyframes zoomin{from{opacity:0;transform:scale(.6);filter:blur(12px)}to{opacity:1;transform:none;filter:none}}
+@keyframes fadeup{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@keyframes shine{to{background-position:-250% 0}}
+/* petals */
+.petals{position:fixed;inset:0;overflow:hidden;z-index:-1;pointer-events:none}
+.petal{position:absolute;top:-30px;font-style:normal;line-height:1;opacity:.55;animation:drift linear infinite;pointer-events:none}
+@keyframes drift{0%{transform:translate(0,0) rotate(0)}50%{transform:translate(40px,55vh) rotate(180deg)}100%{transform:translate(-30px,112vh) rotate(380deg)}}
+header{text-align:center;padding:30px 16px 4px}
+header small{display:block;color:var(--gold);font-weight:700;letter-spacing:1px;animation:fadeup .8s 2.4s both}
+header h1{font-family:"Baloo Bhaijaan 2",Cairo,sans-serif;font-size:3.6rem;line-height:1.15;margin:0;background:linear-gradient(110deg,var(--main) 30%,var(--gold) 50%,var(--main) 70%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 5s linear infinite,fadeup .9s 2.5s both}
+header p{margin:0;color:var(--mute);animation:fadeup .8s 2.7s both}
+.wrap{max-width:560px;margin:auto;padding:0 16px}
+section{display:none}section.on{display:block;animation:fadeup .5s both}
+.card{position:relative;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:18px;margin:14px 0;box-shadow:0 14px 34px -20px rgba(232,75,143,.38);overflow:hidden}
+.card::before{content:"";position:absolute;inset:0 0 auto 0;height:3px;background:linear-gradient(90deg,transparent,var(--gold),transparent);opacity:.7}
+h2{margin:0 0 2px;font-size:1.2rem;color:var(--main)}
+.hint{margin:0 0 12px;color:var(--mute);font-size:.92rem}
+/* ring */
+.top{display:flex;align-items:center;gap:16px}
+.ring{position:relative;width:112px;height:112px;flex:none}
+.ring svg{transform:rotate(-90deg);overflow:visible}
+.ring circle{fill:none;stroke-width:9;stroke-linecap:round}
+.ring .bg{stroke:var(--soft)}
+.ring .fg{stroke:url(#g);stroke-dasharray:276.5;stroke-dashoffset:276.5;transition:stroke-dashoffset 1s cubic-bezier(.3,.9,.3,1);filter:drop-shadow(0 0 5px rgba(232,75,143,.5))}
+.ring.over .fg{stroke:url(#gb)}
+.ring.pulse{animation:pulse 1.2s 2}
+.ring b{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:1.5rem;line-height:1.1}
+.ring b span{font-size:.7rem;font-weight:400;color:var(--mute)}
+@keyframes pulse{50%{transform:scale(1.1)}}
+.msg{font-weight:700;font-size:1.02rem}
+.chips{display:flex;gap:6px;margin-top:14px}
+.chip{flex:1;padding:7px 2px;border-radius:13px;font-size:.85rem;background:var(--soft);color:var(--mute);border:0;font-family:inherit;cursor:pointer;transition:background .35s,color .35s,transform .35s}
+.chip.on{background:linear-gradient(135deg,var(--main),#b57bf0);color:#fff;font-weight:700;transform:translateY(-2px);box-shadow:0 8px 16px -8px var(--main)}
+.chip.done{color:var(--ok);font-weight:700}
+.chip.done::before{content:"✓ "}
+/* stage */
+#stage{perspective:900px}
+.stg-in{animation:stgin .55s cubic-bezier(.2,.9,.2,1) both}
+.stg-out{animation:stgout .25s ease-in both}
+@keyframes stgin{from{opacity:0;transform:translateX(-50px) rotateY(-12deg)}to{opacity:1;transform:none}}
+@keyframes stgout{to{opacity:0;transform:translateX(50px) rotateY(12deg)}}
+.opts{display:grid;gap:10px}
+.opt{position:relative;overflow:hidden;display:flex;align-items:center;gap:10px;text-align:right;width:100%;padding:13px 14px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:18px;font:inherit;cursor:pointer;transition:transform .2s,border-color .3s,background .3s,box-shadow .3s}
+.opt.in{animation:optin .6s cubic-bezier(.2,.9,.2,1) both}
+@keyframes optin{from{opacity:0;transform:translateY(26px) scale(.94)}to{opacity:1;transform:none}}
+.opt:active{transform:scale(.97)}
+.opt span{flex:1}
+.opt small{color:var(--gold);font-weight:700;white-space:nowrap}
+.ck{flex:none;width:24px;height:24px;border-radius:50%;border:2px solid var(--line);position:relative;transition:.3s}
+.ck::after{content:"";position:absolute;left:7px;top:2px;width:6px;height:11px;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:rotate(45deg) scale(0);transition:transform .3s .1s cubic-bezier(.3,1.6,.5,1)}
+.opt.sel{border-color:var(--main);background:var(--soft);box-shadow:0 10px 22px -14px var(--main);animation:pop .45s}
+.opt.sel .ck{background:var(--main);border-color:var(--main)}
+.opt.sel .ck::after{transform:rotate(45deg) scale(1)}
+.opt.big{opacity:.5}
+@keyframes pop{40%{transform:scale(1.035)}}
+.rip{position:absolute;border-radius:50%;background:var(--gold);opacity:.35;transform:scale(0);animation:rip .7s ease-out forwards;pointer-events:none}
+@keyframes rip{to{transform:scale(1);opacity:0}}
+.note{background:var(--soft);border-radius:14px;padding:10px 12px;margin-bottom:12px;font-size:.93rem}
+.done-t{font-family:"Baloo Bhaijaan 2",Cairo,sans-serif;font-size:2.1rem;margin:0 0 8px;text-align:center;background:linear-gradient(110deg,var(--main) 30%,var(--gold) 50%,var(--main) 70%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 3s linear infinite}
+.row{display:flex;justify-content:space-between;gap:8px;padding:9px 0;border-bottom:1px dashed var(--line);font-size:.93rem}
+.row:last-child{border:0}.row>b{color:var(--gold);white-space:nowrap}
+.row.rs{opacity:0;animation:fadeup .5s forwards}
+button.go{padding:11px 22px;border:0;background:linear-gradient(135deg,var(--main),#b57bf0);color:#fff;border-radius:14px;font:inherit;font-weight:700;cursor:pointer;transition:transform .15s}
+button.go:active{transform:scale(.95)}
+.ghost{width:100%;margin-top:12px;padding:11px;border:1.5px solid var(--line);background:none;color:var(--main);font-weight:600;border-radius:14px;font:inherit;cursor:pointer}
+ul{margin:6px 0;padding-right:20px}li{margin:4px 0}
+input[type=number]{font:inherit;padding:10px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);width:120px;margin-left:8px}
+.bar{height:14px;background:var(--soft);border-radius:9px;overflow:hidden;margin:16px 0 8px}
+.bar i{position:relative;display:block;height:100%;width:0;background:linear-gradient(90deg,var(--main),var(--gold));border-radius:9px;transition:width 1.4s cubic-bezier(.3,.9,.3,1);overflow:hidden}
+.bar i::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.55) 50%,transparent 70%);transform:translateX(100%);animation:sweep 2.2s infinite}
+@keyframes sweep{to{transform:translateX(-100%)}}
+.bigkg{font-family:"Baloo Bhaijaan 2",Cairo,sans-serif;font-size:2.4rem;color:var(--main);line-height:1}
+.werr{margin:8px 0 0;color:var(--bad);font-size:.9rem}
+.chart{margin-top:14px}
+.chart svg{display:block;width:100%;height:auto;overflow:visible}
+.chart .gl{stroke:var(--line);stroke-width:1}
+.chart .goal{stroke:var(--gold);stroke-width:1.5;stroke-dasharray:5 4}
+.chart .ln{fill:none;stroke:var(--main);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.chart .pt{fill:var(--card);stroke:var(--main);stroke-width:2.5}
+.chart .lb{fill:var(--mute);font-size:10px;font-family:Cairo,sans-serif}
+.chart .gt{fill:var(--gold);font-size:10px;font-weight:700;font-family:Cairo,sans-serif}
+.wr{align-items:center}
+.wr .wv{display:flex;align-items:center;gap:8px}
+.wr .wv b{color:var(--gold)}
+.df{font-weight:700;font-size:.8rem}.df.dn{color:var(--ok)}.df.up{color:var(--bad)}
+.wr .ac{display:flex;gap:4px;flex:none}
+.wr .ac button{border:0;background:var(--soft);color:var(--mute);border-radius:10px;min-width:34px;height:30px;padding:0 8px;font:inherit;font-size:.85rem;cursor:pointer}
+.wr .ac button.arm{background:var(--bad);color:#fff;font-weight:700}
+.wr.ed{background:var(--soft);border-radius:12px;padding-right:8px;padding-left:8px}
+/* nav */
+nav{position:fixed;bottom:0;left:0;right:0;padding:10px 14px calc(10px + env(safe-area-inset-bottom,0px));background:color-mix(in srgb,var(--card) 88%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid var(--line);z-index:9}
+.navin{position:relative;display:flex;max-width:420px;margin:auto;background:var(--soft);border-radius:18px;padding:4px}
+.pill{position:absolute;top:4px;bottom:4px;left:0;width:0;border-radius:14px;background:linear-gradient(135deg,var(--main),#b57bf0);box-shadow:0 8px 16px -8px var(--main);transition:transform .45s cubic-bezier(.3,1.3,.5,1),width .45s}
+nav button{position:relative;flex:1;padding:8px 4px;border:0;background:none;color:var(--mute);font:inherit;font-weight:600;cursor:pointer;transition:color .3s}
+nav button.on{color:#fff}
+button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.conf{position:fixed;left:50%;top:42%;width:10px;height:14px;border-radius:2px;z-index:50;pointer-events:none;animation:burst 1.9s cubic-bezier(.1,.7,.4,1) forwards}
+@keyframes burst{0%{transform:translate(0,0) rotate(0);opacity:1}100%{transform:translate(var(--dx),var(--dy)) rotate(var(--r));opacity:0}}
+details.guide{padding:0}
+details.guide summary{list-style:none;cursor:pointer;padding:16px 18px;font-weight:700;color:var(--main);display:flex;justify-content:space-between;align-items:center}
+details.guide summary::-webkit-details-marker{display:none}
+details.guide summary::after{content:"";width:9px;height:9px;border:solid var(--gold);border-width:0 2.5px 2.5px 0;transform:rotate(45deg);transition:transform .35s;margin-top:-4px}
+details.guide[open] summary::after{transform:rotate(-135deg);margin-top:4px}
+.gbody{padding:0 18px 16px;animation:fadeup .45s both}
+.gbody .row{font-size:.9rem}.gbody .row span:first-child{font-weight:700;color:var(--main);flex:none;max-width:42%}.gbody .row span:last-child{flex:1}
+.gwarn{background:var(--soft);border-radius:14px;padding:10px 12px;margin-top:12px;font-size:.9rem}
+.bf{display:flex;align-items:center;gap:10px;margin-top:14px;padding:10px 12px;background:var(--soft);border-radius:14px;font-size:.92rem;cursor:pointer}
+.bf input{width:22px;height:22px;accent-color:var(--main);flex:none}
+.bfn{font-size:.85rem;color:var(--mute);margin-top:8px;animation:fadeup .4s both}
+a.yt{color:var(--main);font-weight:600;text-decoration:underline dotted;text-underline-offset:4px;padding:4px 0}
+a.yt small{color:var(--gold);font-weight:600;font-size:.78rem;margin:0 2px}
+a.yt::after{content:"\25B6";display:inline-block;margin-right:6px;font-size:.62rem;color:#fff;background:#ff3d7f;border-radius:6px;padding:2px 6px;vertical-align:middle}
+.ytn{font-size:.88rem;color:var(--mute);margin:0 0 8px}
+.gx{border:1.5px solid var(--line);background:var(--card);border-radius:18px;margin:10px 0;overflow:hidden;transition:border-color .3s,background .3s}
+.gx summary{list-style:none;cursor:pointer;padding:13px 14px;display:flex;justify-content:space-between;align-items:center;gap:8px;font-weight:700}
+.gx summary::-webkit-details-marker{display:none}.gx summary small{display:block;color:var(--gold);font-weight:600;font-size:.78rem}
+.gx .ch{width:9px;height:9px;border:solid var(--mute);border-width:0 0 2px 2px;transform:rotate(45deg);transition:transform .25s;flex:none;margin:0 4px}
+.gx[open]{border-color:var(--main);background:var(--soft)}.gx[open] .ch{transform:rotate(-45deg);border-color:var(--main)}
+.gb{padding:0 14px 14px}.gm{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}.gm span{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:3px 10px;font-size:.85rem}.gm b{color:var(--main)}
+.gb ol{margin:0 0 10px;padding-inline-start:22px}.gb li{margin:4px 0}.gb .note{margin:0 0 10px;background:var(--card)}
+.pgb{height:10px;background:var(--soft);border-radius:9px;overflow:hidden}.pgb i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--main),#b57bf0);transition:width .4s}
+.gl{display:flex;justify-content:space-between;align-items:center;font-weight:700;margin:8px 2px 0;color:var(--main)}.gl small{color:var(--mute);font-weight:600}
+.gx.dn{border-color:var(--main)}.gx.dn summary>span::before{content:"\2713  ";color:var(--main)}
+.gdone{width:100%;margin-top:10px}.gx.dn .gdone{background:var(--card);color:var(--main);border:1.5px solid var(--main)}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:var(--soft);border-radius:16px;padding:5px;margin:0 0 12px}
+.seg button{border:0;background:none;color:var(--mute);font:inherit;font-weight:700;padding:10px;border-radius:12px;cursor:pointer;transition:background .25s,color .25s}
+.seg button.on{background:linear-gradient(135deg,var(--main),#b57bf0);color:#fff;box-shadow:0 8px 18px -10px var(--main)}
+
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}#splash{display:none}.row.rs{opacity:1}header small,header h1,header p{opacity:1}}
+.glasses{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:10px 0}
+.gls{height:62px;border:2px solid var(--line);border-radius:6px 6px 16px 16px;background:var(--bg);position:relative;overflow:hidden;cursor:pointer;padding:0}
+.gls i{position:absolute;bottom:0;left:0;right:0;height:0;background:linear-gradient(180deg,#7fc4e8,#3d8fc4);transition:height .5s}
+.gls.on i{height:100%}
+.wmsg,.cheer{font-weight:700;color:var(--main);margin-top:8px}.cheer{background:var(--soft);border-radius:14px;padding:10px 12px;margin:0 0 12px}
+.adn span{color:var(--mute);font-size:.88rem}.ad{padding:10px 0;border-bottom:1px dashed var(--line)}
+.adb{display:flex;gap:6px;margin-top:6px}.adb button{flex:1;padding:7px 2px;border:1.5px solid var(--line);background:none;color:var(--ink);border-radius:12px;font:inherit;font-size:.85rem;cursor:pointer}
+.adb button.s-ate.on{background:var(--ok);color:#fff;border-color:var(--ok)}.adb button.s-changed.on{background:var(--gold);color:#fff;border-color:var(--gold)}.adb button.s-skipped.on{background:var(--bad);color:#fff;border-color:var(--bad)}
+.sw{display:flex;gap:6px;margin-top:8px}.sw input,#login input{font:inherit;padding:9px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);min-width:0}.sw input:first-child{flex:1}.sw input[type=number]{width:80px;margin:0}
+#login,#setup{position:fixed;inset:0;z-index:120;background:var(--bg);display:flex;align-items:center;justify-content:center;padding:20px}#login[hidden],#setup[hidden]{display:none}
+.lbox{width:100%;max-width:340px;display:grid;gap:10px;text-align:center}.lbox h1{font-family:"Baloo Bhaijaan 2",Cairo,sans-serif;color:var(--main);margin:0;font-size:3rem}
+#sync{position:fixed;top:4px;left:6px;z-index:130;font-size:.62rem;padding:1px 8px;border-radius:9px;background:var(--card);border:1px solid var(--line);color:var(--mute);font-family:Cairo,sans-serif}#sync.ok{color:var(--ok)}#sync.bad{color:var(--bad)}
+/* attention: message from dashboard */
+#dmsg:not([hidden]){position:relative;border:2px solid #ff3d7f;background:linear-gradient(135deg,#fff1f0,#ffe0de);color:#8a1c1c;padding:14px 14px 12px;font-size:1.02rem;animation:dmp 1.5s ease-in-out infinite,dms 4.5s ease-in-out infinite}
+#dmsg:not([hidden])::before{content:"\25CF  رسالة جديدة ليكي";display:block;width:max-content;background:#ff3d7f;color:#fff;border-radius:10px;padding:0 10px;font-size:.78rem;margin-bottom:6px;animation:dmb 1s steps(2) infinite}
+@keyframes dmp{0%,100%{box-shadow:0 0 0 0 #ff3d7f66}50%{box-shadow:0 0 0 10px #ff3d7f00,0 0 30px #ff3d7f99}}
+@keyframes dms{0%,14%,100%{transform:none}2%{transform:translateX(-6px) rotate(-.7deg)}4%{transform:translateX(6px) rotate(.7deg)}6%{transform:translateX(-5px) rotate(-.5deg)}8%{transform:translateX(5px) rotate(.5deg)}10%{transform:translateX(-3px)}12%{transform:translateX(3px)}}
+@keyframes dmb{50%{opacity:.35}}
+@media (prefers-color-scheme:dark){#dmsg:not([hidden]){background:linear-gradient(135deg,#4a1a1d,#33171a);color:#ffd5d2}}
+@media (prefers-reduced-motion:reduce){#dmsg:not([hidden]){animation:none;box-shadow:0 0 0 3px #ff3d7f66}#dmsg:not([hidden])::before{animation:none}}
+
+/* ===== Gogo kawaii ===== */
+.petals{z-index:0!important}
+.card{z-index:1;border:2px solid var(--line);border-radius:28px}
+.card::before{content:"";position:absolute;inset:0 0 auto 0;height:12px;background:radial-gradient(circle at 8px 0,var(--main) 0 5px,transparent 5.5px) 0 0/16px 12px repeat-x;opacity:.5}
+.card::after{content:"\2661";position:absolute;top:12px;left:14px;font-size:1.1rem;color:var(--main);opacity:.3;pointer-events:none}
+header{padding-top:22px}header small{color:var(--main)}
+header h1{font-weight:800}
+nav{z-index:20}
+.peek{position:relative;height:96px;margin:6px 0 -26px;pointer-events:none}
+.peek svg{position:absolute;left:50%;margin-left:-60px;width:120px;overflow:hidden}
+.peek .mh{top:0;height:96px;z-index:0;animation:peekb 3.6s ease-in-out infinite}
+.peek .mp{bottom:0;height:24px;z-index:2;overflow:visible}
+@keyframes peekb{0%,100%{transform:translateY(6px)}50%{transform:translateY(-2px)}}
+.eye{transform-box:fill-box;transform-origin:center;animation:blink 5.5s infinite}
+@keyframes blink{0%,93%,100%{transform:scaleY(1)}96%{transform:scaleY(.08)}}
+.bub{position:absolute;top:8px;left:calc(50% + 62px);max-width:128px;background:#fff;color:#6b2c52;border:2px solid #6b2c52;border-radius:14px;padding:1px 10px;font-size:.78rem;font-weight:700;line-height:1.5;animation:fadeup .6s .4s both}
+.bub::before{content:"";position:absolute;left:-8px;top:12px;border:6px solid transparent;border-right-color:#6b2c52;border-left:0}
+.sp3d{perspective:700px;margin-bottom:4px}
+.sp3d svg{width:190px;height:152px;overflow:visible;animation:swing 3.2s ease-in-out infinite;filter:drop-shadow(0 10px 16px rgba(107,44,82,.35))}
+@keyframes swing{0%,100%{transform:rotateY(-20deg) rotateZ(-2deg)}50%{transform:rotateY(20deg) rotateZ(2deg)}}
+#splash h1{line-height:1.6;padding-bottom:4px}
+.petal{opacity:.4!important}
+.chip.on,.seg button.on,nav .pill{background:linear-gradient(135deg,#ff6fae,#b57bf0)}
+</style>
+</head>
+<body>
+<div id="sync"></div>
+<div id="login" hidden><div class="lbox"><h1>جوجو</h1><p class="hint">اكتبي الرقم السري (مرة واحدة بس)</p><input type="password" id="pw" inputmode="numeric" maxlength="4" placeholder="الرقم السري" dir="ltr" style="text-align:center;letter-spacing:8px;font-size:1.4rem"><button class="go" id="lgo">دخول</button><div class="werr" id="lerr" hidden></div></div></div>
+<div id="setup" hidden><div class="lbox"><h1>قبل ما تبدأي</h1><p class="hint">اختاري 3 أيام على الأقل للتمرين في الأسبوع. التغيير بعد كده بيتم من لوحة المتابعة.</p><div class="opts" id="sdays"></div><button class="go" id="ssave" disabled>حفظ</button></div></div>
+<div id="splash"><div class="sp3d" id="spm"></div><h1>جوجو</h1><div class="ln"></div><p>خطتك الحلوة بتبدأ هنا</p></div>
+<header><small>أهلاً يا جوجو</small><h1>جوجو</h1><p>خطوة خطوة لحد 55 كيلو، بالراحة وبحب</p></header>
+<div class="wrap">
+
+<section id="food" class="on">
+<div class="peek" data-say="اختاري أكلك يا جوجو!"></div>
+<div class="cheer" id="dmsg" hidden></div>
+<div class="card">
+ <div class="top">
+  <div class="ring" id="ringbox"><svg width="112" height="112" viewBox="0 0 104 104"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e84b8f"/><stop offset="1" stop-color="#b57bf0"/></linearGradient><linearGradient id="gb"><stop offset="0" stop-color="#d6334f"/><stop offset="1" stop-color="#ff8aa0"/></linearGradient></defs><circle class="bg" cx="52" cy="52" r="44"/><circle class="fg" id="fg" cx="52" cy="52" r="44"/></svg><b><em id="tot" style="font-style:normal">0</em><span>سعر</span></b></div>
+  <div><div class="msg" id="msg"></div><div class="hint" style="margin:0" id="tg">هدف اليوم 1600 لـ 1800</div></div>
+ </div>
+ <div class="chips" id="chips"></div>
+ <label class="bf" style="display:none"><input type="checkbox" id="bf"><span>-</span></label>
+ <div class="bfn" id="bfn" hidden></div>
+</div>
+<div id="stage"></div>
+
+<details class="card guide" id="guide"><summary>مسطرة الكميات (مهمة)</summary><div class="gbody"><div class="row"><span>كف الفراخ أو السمك</span><span>بحجم كف إيدك وسمكها، حوالي 100 جم مطبوخ</span></div><div class="row"><span>نص طبق رز</span><span>كوباية عادية مليانة رز مطبوخ (حوالي 150 جم)</span></div><div class="row"><span>طبق مكرونة صغير</span><span>كوباية ونص مكرونة مطبوخة (حوالي 200 جم)</span></div><div class="row"><span>رغيف بلدي صغير</span><span>بحجم كف إيدك تقريبًا (حوالي 60 جم)</span></div><div class="row"><span>نص رغيف</span><span>نص رغيف بلدي عادي (حوالي 45 جم)</span></div><div class="row"><span>بطاطس متوسطة</span><span>بحجم قبضة إيدك (حوالي 150 جم)</span></div><div class="row"><span>كفتة 4 أصابع</span><span>4 صوابع بحجم صباع الإيد (حوالي 100 جم)</span></div><div class="row"><span>كوباية قريش أو زبادي</span><span>كوباية عادية مليانة (حوالي 150 جم)، والكبيرة حوالي 250 جم</span></div><div class="row"><span>ملعقة زيت</span><span>ملعقة شاي صغيرة (5 مل)، مش ملعقة أكل</span></div><div class="row"><span>ملعقة عسل أو طحينة</span><span>ملعقة أكل مستوية، مش مكوّمة</span></div><div class="row"><span>السلطة</span><span>كبيرة براحتك، بس بملعقة زيت صغيرة أو عصير ليمون</span></div><div class="gwarn">السعرات محسوبة على الشوي والسلق والطبخ بزيت قليل (ملعقة صغيرة للوجبة). القلي أو زيادة الزيت والسمن بيزودوا السعرات بسرعة: ملعقة أكل زيت لوحدها حوالي 135 سعر. وميزان المطبخ أدق من التقدير بالعين، لو متاح.</div></div></details>
+<div class="card"><h2>افتكري</h2><ul><li>بروتين في كل وجبة (بيض، فراخ، سمك، زبادي، قريش، بقوليات).</li><li>سكر وعصاير ومقليات: أقل ما يمكن.</li><li>وجبة حرة واحدة في الأسبوع، وجبة بس مش يوم كامل.</li><li>متفوّتيش وجبة ومتقلّليش الأكل عن الخطة، جسمك لسه بيكبر ومحتاج أكل كفاية.</li><li>لو حسّيتي بدوخة أو تعب، أو عندك مرض أو بتاخدي علاج، قولي لماما واسألي دكتور الأول.</li></ul></div>
+</section>
+
+
+
+<section id="wsec">
+<div class="peek" data-say="كوباية مياه؟"></div>
+<div class="card" id="water"><h2>مياه النهارده</h2><p class="hint" id="wsub"></p><p class="hint">مياه حوالي 2 لتر في اليوم، وزيدي في الحر أو لما تمشي كتير.</p><div class="glasses" id="glasses"></div><div class="wmsg" id="wmsg"></div></div>
+</section>
+
+<section id="track">
+<div class="peek" data-say="أنا فخورة بيكي"></div>
+<div class="card"><h2>وزني</h2><div class="cheer" id="cheer"></div><p class="hint">مرة في الأسبوع، نفس اليوم والصبح قبل الأكل.</p>
+<input type="number" id="w" step="0.1" min="30" max="150" placeholder="كجم"><button class="go" id="save">سجّلي</button>
+<div class="werr" id="werr" hidden></div>
+<div class="bar"><i id="pb"></i></div><div class="bigkg" id="kg">0</div><div class="hint" id="pt" style="margin:0"></div><div class="chart" id="chart"></div><div id="hist" style="margin-top:10px"></div></div>
+<div class="card"><h2>افتكري</h2><ul><li>المتوقع نزول بالراحة، حوالي نص كيلو في الأسبوع أو أقل. يعني تقريبًا 3 لـ 4 شهور لحد 55 كيلو، وطبيعي الوزن يقف أسبوع أو اتنين في النص.</li><li>لو الوزن وقف 3 أسابيع، متقلّليش الأكل. زوّدي المشي شوية وكمّلي الخطة، ولو طوّل كلّمي ماما ودكتور.</li><li>الميزان مش كل حاجة: لو لبسك بقى أوسع ونشاطك أحسن، يبقى ده تقدّم حقيقي.</li></ul></div>
+</section>
+
+<section id="train">
+<div class="peek" data-say="يلا نتحرك!"></div>
+<div class="card" id="lk" hidden><h2>النهارده راحة</h2><p class="hint" id="lkt" style="margin:0"></p></div>
+<div id="tw"><div class="card"><h2>تمريني</h2><div class="cheer" id="tcheer"></div><div class="seg" id="seg"><button data-m="h">تمارين بيت</button><button data-m="g">تمارين جيم</button></div><input type="number" id="tmin" placeholder="مدة التمرين بالدقايق" min="0" max="300" style="width:100%;margin:12px 0 0"></div>
+<div class="card"><div id="mh"><b>الضهر والكتف والرجلين</b><p class="ytn">دوسي على أي تمرين عشان تشوفي عدده وخطواته ولينك الشرح.</p><details class="gx" data-id="sq"><summary><span>سكوات على كرسي <small dir="ltr">Chair Squat</small></span><i class="ch"></i></summary><div class="gb"><div class="gm"><span><b>العدد:</b> 12 مرة</span><span><b>المجموعات:</b> 2 لـ 3</span><span><b>الوزن:</b> وزن جسمك</span></div><ol><li>قفي قدام كرسي وضهرك ليه، ورجليكي بعرض كتافك.</li><li>ادفعي الحوض لورا زي ما بتقعدي على كرسي، وضهرك مفرود.</li><li>المسي الكرسي بخفة من غير ما تترمي عليه.</li><li>قومي وانتي بتزفري، وادفعي الأرض برجليكي.</li></ol><div class="note">ركبك ما تعديش صوابع رجليك.</div><a class="yt" href="https://www.youtube.com/results?search_query=chair+squat+how+to+do" target="_blank" rel="noopener">شوفي الشرح على يوتيوب</a><button type="button" class="go gdone"></button></div></details><details class="gx" data-id="wp"><summary><span>ضغط على الحيطة <small dir="ltr">Wall Push-Up</small></span><i class="ch"></i></summary><div class="gb"><div class="gm"><span><b>العدد:</b> 10 مرات</span><span><b>المجموعات:</b> 2 لـ 3</span><span><b>الوزن:</b> وزن جسمك</span></div><ol><li>قفي بعيد عن الحيطة بخطوة وحطي إيديكي على مستوى كتافك.</li><li>جسمك خط مستقيم من راسك لكعبك، وشدي بطنك لجوه.</li><li>اثني دراعيكي وقرّبي صدرك من الحيطة وانتي بتاخدي شهيق.</li><li>ادفعي لورا وانتي بتزفري.</li></ol><div class="note">متخليش الضهر يتقوس ولا الحوض يطلع لورا.</div><a class="yt" href="https://www.youtube.com/results?search_query=wall+push+up+how+to+do" target="_blank" rel="noopener">شوفي الشرح على يوتيوب</a><button type="button" class="go gdone"></button></div></details><details class="gx" data-id="gb"><summary><span>رفع الحوض <small dir="ltr">Glute Bridge</small></span><i class="ch"></i></summary><div class="gb"><div class="gm"><span><b>العدد:</b> 15 مرة</span><span><b>المجموعات:</b> 2 لـ 3</span><span><b>الوزن:</b> وزن جسمك، وانتي نايمة</span></div><ol><li>نامي على ضهرك، ركبك مثنية وقدميكي على الأرض.</li><li>ارفعي الحوض لفوق وانتي بتزفري، واضغطي بكعبك على الأرض.</li><li>اثبتي ثانية وشدي مؤخرتك.</li><li>نزّلي ببطء.</li></ol><div class="note">ارفعي لحد ما ركبك وحوضك وكتفك على خط واحد، من غير ما تقوّسي أسفل الضهر.</div><a class="yt" href="https://www.youtube.com/results?search_query=glute+bridge+how+to+do" target="_blank" rel="noopener">شوفي الشرح على يوتيوب</a><button type="button" class="go gdone"></button></div></details><details class="gx" data-id="br"><summary><span>سحب بزجاجتين <small dir="ltr">Bent-Over Row</small></span><i class="ch"></i></summary><div class="gb"><div class="gm"><span><b>العدد:</b> 12 مرة</span><span><b>المجموعات:</b> 2 لـ 3</span><span><b>الوزن:</b> زجاجتين مياه صغيرتين</span></div><ol><li>ميلي لقدام من الحوض وضهرك مفرود، وفي كل إيد زجاجة.</li><li>اسحبي الكوع لورا ناحية جسمك وانتي بتزفري.</li><li>اضغطي لوحي الكتف على بعض لحظة.</li><li>نزّلي ببطء.</li></ol><div class="note">ركبك مثنية شوية، والحركة من الدراع واللوح مش من الضهر.</div><a class="yt" href="https://www.youtube.com/results?search_query=bent+over+row+with+water+bottles" target="_blank" rel="noopener">شوفي الشرح على يوتيوب</a><button type="button" class="go gdone"></button></div></details><details class="gx" data-id="rf"><summary><span>فتح الكتف <small dir="ltr">Reverse Fly</small></span><i class="ch"></i></summary><div class="gb"><div class="gm"><span><b>العدد:</b> 12 مرة</span><span><b>المجموعات:</b> 2 لـ 3</span><span><b>الوزن:</b> زجاجتين مياه صغيرتين</span></div><ol><li>ميلي لقدام شوية من الحوض وضهرك مفرود، وفي كل إيد زجاجة.</li><li>افتحي دراعيكي لجنب لحد مستوى الكتف وانتي بتزفري.</li><li>نزّلي ببطء.</li></ol><div class="note">الحركة بتجمّع لوح الكتف، ومتحركيش جسمك.</div><a class="yt" href="https://www.youtube.com/results?search_query=reverse+fly+with+water+bottles" target="_blank" rel="noopener">شوفي الشرح على يوتيوب</a><button type="button" class="go gdone"></button></div></details><details class="gx" data-id="lr"><summary><span>رفع جانبي بزجاجتين <small dir="ltr">Lateral Raise</small></span><i class="ch"></i></summary><div class="gb"><div class="gm"><span><b>العدد:</b> 12 مرة</span><span><b>المجموعات:</b> 2 لـ 3</span><span><b>الوزن:</b> زجاجتين مياه صغيرتين</span></div><ol><li>قفي معتدلة وفي كل إيد زجاجة جنب جسمك.</li><li>ارفعي دراعيكي لجنب لحد مستوى الكتف، والكوع مثني شوية.</li><li>نزّليهم ببطء وانتي بتاخدي شهيق.</li></ol><div class="note">متعدّيش الكتف، ومتشدّيش كتفك لقرب ودنك.</div><a class="yt" href="https://www.youtube.com/results?search_query=lateral+raise+with+water+bottles" target="_blank" rel="noopener">شوفي الشرح على يوتيوب</a><button type="button" class="go gdone"></button></div></details></div><div id="mg" hidden><b>أجهزة الجيم</b><p class="ytn">دوسي على أي جهاز عشان تشوفي عدده وخطواته ولينك الشرح.</p><details class="gx" data-id="gl"><summary><span>ضغط الرجل <small dir="ltr">Leg Press Machine</small></span><i class="ch"></i></summary><div class="gb"><div class="gm"><span><b>العدد:</b> 12 لـ 15 مرة</span><span><b>المجموعات:</b> 2 لـ 3</span><span><b>الوزن:</b> أخف وزن</span></div><ol><li>اقعدي وضهرك وراسك على المسند، ورجليكي على اللوح بعرض الكتف.</li><li>اظبطي الوزن على أخف حاجة في الجهاز.</li><li>ادفعي بكعبك وانتي بتزفري لحد ما رجلك تتفرد تقريباً.</li><li>رجّعي ببطء لحد ما ركبتك تتثني حوالي 90 درجة.</li></ol><div class="note">متقفليش الركبة بقوة، ومتشدّيش بطنك لفوق وقت الدفع.</div><a class="yt" href="https://www.youtube.com/results?search_query=leg+press+machine+how+to+do+for+beginners" target="_blank" rel="noopener">شوفي الشرح على يوتيوب</a><button type="button" class="go gdone"></button></div></details><details class="gx" data-id="gc"><summary><span>ضغط الصدر <small dir="ltr">Chest Press Machine</small></span><i class="ch"></i></summary><div class="gb"><div class="gm"><span><b>العدد:</b> 12 مرة</span><span><b>المجموعات:</b> 2 لـ 3</span><span><b>الوزن:</b> أخف وزن</span></div><ol><li>اظبطي الكرسي إن المقبضين يبقوا على مستوى صدرك.</li><li>ضهرك على المسند وكتفك لورا ولتحت.</li><li>ادفعي المقبضين لقدام وانتي بتزفري.</li><li>رجّعي بالراحة من غير ما الوزن يخبط.</li></ol><div class="note">الأهم الحركة تبقى متحكم فيها مش الوزن.</div><a class="yt" href="https://www.youtube.com/results?search_query=chest+press+machine+how+to+do" target="_blank" rel="noopener">شوفي الشرح على يوتيوب</a><button type="button" class="go gdone"></button></div></details><details class="gx" data-id="gr"><summary><span>سحب أفقي <small dir="ltr">Seated Cable Row</small></span><i class="ch"></i></summary><div class="gb"><div class="gm"><span><b>العدد:</b> 12 مرة</span><span><b>المجموعات:</b> 2 لـ 3</span><span><b>الوزن:</b> أخف وزن</span></div><ol><li>اقعدي على الجهاز بضهر مفرود وامسكي المقبض.</li><li>اسحبي ناحية بطنك وانتي بتزفري، والكوع جنب جسمك.</li><li>اضغطي لوحي الكتف على بعض لحظة.</li><li>رجّعي بالراحة لحد ما دراعك يتفرد.</li></ol><div class="note">متميليش بضهرك لورا، الحركة من الدراع واللوح.</div><a class="yt" href="https://www.youtube.com/results?search_query=seated+cable+row+machine+how+to+do" target="_blank" rel="noopener">شوفي الشرح على يوتيوب</a><button type="button" class="go gdone"></button></div></details><details class="gx" data-id="gd"><summary><span>فتح الكتف الخلفي <small dir="ltr">Rear Delt / Reverse Pec Deck</small></span><i class="ch"></i></summary><div class="gb"><div class="gm"><span><b>العدد:</b> 12 لـ 15 مرة</span><span><b>المجموعات:</b> 2 لـ 3</span><span><b>الوزن:</b> أخف وزن</span></div><ol><li>اقعدي وصدرك على المسند وإيدك ماسكة المقبضين قدامك.</li><li>دراعيكي مفرودين تقريباً.</li><li>افتحي دراعيكي لورا وانتي بتزفري، وجمّعي لوحي الكتف.</li><li>رجّعي ببطء.</li></ol><div class="note">بتحسّن الوقفة وبتشد الكتف من ورا.</div><a class="yt" href="https://www.youtube.com/results?search_query=rear+delt+machine+reverse+pec+deck+how+to+do" target="_blank" rel="noopener">شوفي الشرح على يوتيوب</a><button type="button" class="go gdone"></button></div></details><details class="gx" data-id="gs"><summary><span>رفع جانبي <small dir="ltr">Lateral Raise Machine</small></span><i class="ch"></i></summary><div class="gb"><div class="gm"><span><b>العدد:</b> 12 مرة</span><span><b>المجموعات:</b> 2 لـ 3</span><span><b>الوزن:</b> أخف وزن</span></div><ol><li>اقعدي بضهر مفرود وحطي دراعيكي تحت البادات.</li><li>ارفعي لجنب لحد مستوى الكتف وانتي بتزفري.</li><li>نزّلي ببطء.</li></ol><div class="note">متعدّيش مستوى الكتف، ومتشدّيش الكتف لودنك.</div><a class="yt" href="https://www.youtube.com/results?search_query=lateral+raise+machine+how+to+do" target="_blank" rel="noopener">شوفي الشرح على يوتيوب</a><button type="button" class="go gdone"></button></div></details><details class="gx" data-id="gh"><summary><span>تبعيد الفخذ <small dir="ltr">Hip Abduction Machine</small></span><i class="ch"></i></summary><div class="gb"><div class="gm"><span><b>العدد:</b> 15 مرة</span><span><b>المجموعات:</b> 2 لـ 3</span><span><b>الوزن:</b> أخف وزن</span></div><ol><li>اقعدي وضهرك على المسند وركبك على البادات الجانبية.</li><li>افتحي رجليكي لجنب وانتي بتزفري.</li><li>اثبتي ثانية، وضمّي ببطء.</li></ol><div class="note">بتشد الفخذ والمؤخرة وبتحدد شكل الجسم من غير ما تكبّره.</div><a class="yt" href="https://www.youtube.com/results?search_query=hip+abduction+machine+how+to+do" target="_blank" rel="noopener">شوفي الشرح على يوتيوب</a><button type="button" class="go gdone"></button></div></details><details class="gx" data-id="gt"><summary><span>رفع الحوض <small dir="ltr">Hip Thrust Machine</small></span><i class="ch"></i></summary><div class="gb"><div class="gm"><span><b>العدد:</b> 15 مرة</span><span><b>المجموعات:</b> 2 لـ 3</span><span><b>الوزن:</b> أخف وزن</span></div><ol><li>اقعدي على الجهاز وضهرك العلوي على البنش وحزام الجهاز على حوضك.</li><li>ارفعي الحوض وانتي بتزفري واضغطي بكعبك على الأرض.</li><li>اثبتي ثانية وشدي مؤخرتك.</li><li>نزّلي ببطء.</li></ol><div class="note">ارفعي لحد ما ركبك وحوضك وكتفك على خط واحد، من غير ما تقوّسي أسفل الضهر.</div><a class="yt" href="https://www.youtube.com/results?search_query=hip+thrust+machine+how+to+do" target="_blank" rel="noopener">شوفي الشرح على يوتيوب</a><button type="button" class="go gdone"></button></div></details><details class="gx" data-id="tm"><summary><span>التريد ميل <small dir="ltr">Treadmill</small></span><i class="ch"></i></summary><div class="gb"><div class="gm"><span><b>الهدف:</b> <span id="tmg"></span> خطوة</span><span><b>المجموعات:</b> مرة واحدة أو مقسمة</span><span><b>السرعة:</b> 4.5 لـ 5.5 كم/س</span></div><ol><li>ابدئي بـ 5 دقايق مشي سهل للإحماء.</li><li>زودي السرعة لمشي سريع، تقدري تتكلمي فيه بس نفسك أسرع شوية.</li><li>ممكن تحطي ميل 1 لـ 3%، مش أكتر.</li><li>كمّلي لحد ما تخلصي خطواتك، وممكن تقسميها قبل التمارين وبعدها.</li></ol><div class="note">سجّلي خطواتك في كارت خطواتي. ولو دوختي وقفي.</div><a class="yt" href="https://www.youtube.com/results?search_query=how+to+walk+on+treadmill+correctly" target="_blank" rel="noopener">شوفي الشرح على يوتيوب</a><button type="button" class="go gdone"></button></div></details><p class="ytn">في الجيم اتمرني بوجود مدربة أو حد كبير معاكي. ابدئي بأخف وزن في كل جهاز، ولو آخر 3 مرات كانوا سهلين زودي الوزن حاجة بسيطة جداً.</p></div>
+<b>البطن (بشكل آمن بعد اجوجودة)</b><details class="gx" data-id="db"><summary><span>تنفس عميق مع شد البطن <small dir="ltr">Diaphragmatic Breathing</small></span><i class="ch"></i></summary><div class="gb"><div class="gm"><span><b>العدد:</b> 10 مرات</span><span><b>المجموعات:</b> 2</span><span><b>الوزن:</b> من غير وزن</span></div><ol><li>نامي على ضهرك وركبك مثنية، وإيد على بطنك.</li><li>شهيق من مناخيرك وسيبي بطنك تعلى لفوق.</li><li>زفير طويل من بقك، وشدي السرة ناحية ضهرك بخفة.</li></ol><div class="note">أهم حركة في البطن، وبلاش تحبسي نفسك.</div><a class="yt" href="https://www.youtube.com/results?search_query=postpartum+diaphragmatic+breathing+exercise" target="_blank" rel="noopener">شوفي الشرح على يوتيوب</a><button type="button" class="go gdone"></button></div></details><details class="gx" data-id="pk"><summary><span>بلانك على الركب <small dir="ltr">Knee Plank</small></span><i class="ch"></i></summary><div class="gb"><div class="gm"><span><b>العدد:</b> 20 لـ 30 ثانية</span><span><b>المجموعات:</b> 2 لـ 3</span><span><b>الوزن:</b> وزن جسمك</span></div><ol><li>اتسندي على ساعديكي وركبك، وكتفك فوق كوعك.</li><li>جسمك خط مستقيم من ركبك لراسك.</li><li>شدي بطنك لجوه وخدي نفس عادي.</li><li>اثبتي المدة وانزلي براحة.</li></ol><div class="note">متخليش الحوض يعلى ولا الضهر يتقعّر. لو وجعك ضهرك وقفي.</div><a class="yt" href="https://www.youtube.com/results?search_query=knee+plank+how+to+do" target="_blank" rel="noopener">شوفي الشرح على يوتيوب</a><button type="button" class="go gdone"></button></div></details><details class="gx" data-id="dd"><summary><span>حشرة ميتة <small dir="ltr">Dead Bug</small></span><i class="ch"></i></summary><div class="gb"><div class="gm"><span><b>العدد:</b> 8 لكل ناحية</span><span><b>المجموعات:</b> 2 لـ 3</span><span><b>الوزن:</b> من غير وزن</span></div><ol><li>نامي على ضهرك ودراعيكي لفوق وركبك مثنية فوق حوضك.</li><li>وانتي بتزفري، نزّلي دراع ورجل الناحية التانية ببطء.</li><li>ضهرك لازق في الأرض طول الوقت.</li><li>رجّعي وبدّلي.</li></ol><div class="note">لو ضهرك اتقوّس قللي المسافة.</div><a class="yt" href="https://www.youtube.com/results?search_query=dead+bug+exercise+how+to+do" target="_blank" rel="noopener">شوفي الشرح على يوتيوب</a><button type="button" class="go gdone"></button></div></details><details class="gx" data-id="bd"><summary><span>دراع ورجل عكس بعض <small dir="ltr">Bird Dog</small></span><i class="ch"></i></summary><div class="gb"><div class="gm"><span><b>العدد:</b> 8 لكل ناحية</span><span><b>المجموعات:</b> 2</span><span><b>الوزن:</b> من غير وزن، لما تتعودي</span></div><ol><li>اتسندي على إيدك وركبك، وضهرك مسطح زي الترابيزة.</li><li>وانتي بتزفري، مدّي دراع قدام والرجل اللي عكسه لورا.</li><li>اثبتي ثانيتين من غير ما حوضك يميل.</li><li>رجّعي وبدّلي.</li></ol><div class="note">ابدئي بحركة الرجل بس لو صعب عليكي.</div><a class="yt" href="https://www.youtube.com/results?search_query=bird+dog+exercise+postpartum+diastasis+recti" target="_blank" rel="noopener">شوفي الشرح على يوتيوب</a><button type="button" class="go gdone"></button></div></details></div>
+<div class="card" id="tdur"><p class="hint" id="tdt" style="margin:0"></p></div>
+</div>
+<div class="card"><h2>خطواتي النهارده</h2><p class="hint" id="sgoal"></p><input type="number" id="stp" placeholder="عدد الخطوات" min="0" max="60000"><button class="go" id="stsave">سجّلي</button><div class="wmsg" id="stmsg"></div><div class="note" id="stip" style="margin:12px 0 0"></div></div>
+</section>
+</div>
+
+<nav><div class="navin"><span class="pill" id="pill"></span><button class="on" data-t="food">الأكل</button><button data-t="wsec">المياه</button><button data-t="track">وزني</button><button data-t="train">تمريني</button></div></nav>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script>
+var firebaseConfig={apiKey:"AIzaSyBi90i7QOisQl2hiRoJSERseTjDjd4NbwE",authDomain:"gogo-4354a.firebaseapp.com",projectId:"gogo-4354a",storageBucket:"gogo-4354a.firebasestorage.app",messagingSenderId:"397539411421",appId:"1:397539411421:web:4ca7c77f0b5ba642292234"};
+var HER_PIN="6055",SIGNFAIL=false,ACC="gogo@gogo.app",AUTH=null,DB=null,CLOUD=false,DAY=null,WGOAL=8,PEND=0,SERR=false,SET={cutoff:5,trainDays:null,waterGoal:8,stepsGoal:8000,msg:""},SETLOADED=false;
+function upd(){var e=document.getElementById("sync");if(!e)return;var t,c="";
+ if(!DB){t="منفصل: مفيش ربط بالداتا بيز"}else if(!CLOUD){t="منفصل: سجّلي دخول"}else if(SERR){t="خطأ في الحفظ";c="bad"}else if(!navigator.onLine){t="غير متصل، هيتزامن لما النت يرجع";c="bad"}else if(PEND>0){t="جاري المزامنة..."}else{t="متصل ومتزامن";c="ok"}
+ e.textContent=t;e.className=c}
+function track(p){PEND++;upd();p.then(function(){PEND--;SERR=false;upd()},function(){PEND--;SERR=true;upd()})}
+window.addEventListener("online",upd);window.addEventListener("offline",upd);
+try{if(window.firebase&&firebaseConfig.apiKey.indexOf("PASTE")<0){firebase.initializeApp(firebaseConfig);AUTH=firebase.auth();DB=firebase.firestore();DB.enablePersistence({synchronizeTabs:true}).catch(function(){})}}catch(e){AUTH=DB=null}
+var TARGET=1700,MIN=1600,MAX=1800;
+var B=[["بيضتين مسلوقتين + رغيف بلدي صغير + خيار وطماطم + ملعقتين قريش + نص موزة",415,1],["شوفان بلبن (50 جم شوفان + كوباية لبن صغيرة 150 مل) + موزة + 5 حبات لوز",410,0],["فول (نص كوباية) بملعقة زيت صغيرة + رغيف بلدي صغير + بيضة مسلوقة + سلطة",405,1],["زبادي كوباية عادية + شوفان 40 جم + تفاحة + ملعقة عسل",405,0],["أومليت بيضتين بالخضار + توستتين + طماطم + نص كوباية لبن",425,1],["جبنة قريش كوباية + توستتين + بيضة مسلوقة + خيار + 3 زيتون + كوباية شاي بلبن",410,1],["3 حبات طعمية في الفرن + سلطة + رغيف بلدي صغير + ملعقة طحينة",405,0],["بيضة مسلوقة + قريش نص كوباية + 3 توست + برتقالة",415,1],["بان كيك شوفان (بيضة + موزة + 30 جم شوفان) + ملعقة عسل + زبادي كوباية",420,0],["ساندوتش (رغيف بلدي صغير + 40 جم جبنة رومي لايت) + بيضة مسلوقة + خيار وطماطم + فاكهة",410,1],["شكشوكة بيضتين بالطماطم + رغيف بلدي صغير + خيار + 5 زيتون",415,1],["توستتين + ملعقة زبدة فول سوداني + موزة + نص كوباية لبن",400,0]];
+var L=[["فراخ مشوية (كف إيدك) + نص طبق رز + خضار سوتيه + سلطة + جزرة",620],["سمك مشوي (كف ونص) + بطاطس مسلوقة متوسطة + سلطة + رغيف صغير",625],["كفتة مشوية 4 أصابع + سلطة + رغيف بلدي صغير + ملعقة طحينة",630],["مكرونة (طبق صغير) بصلصة طماطم + صدر فراخ + سلطة",625],["شوربة عدس كبيرة + فراخ مسلوقة + سلطة + رغيف صغير + برتقالة",630],["ملوخية + فراخ مسلوقة + نص طبق رز + سلطة خيار وجرجير",605],["بامية بلحمة + نص طبق رز + سلطة + زبادي صغير",640],["تونة + بطاطس مسلوقة متوسطة + سلطة + رغيف صغير + برتقالة",635],["كبدة مشوية + سلطة + رغيف صغير + نص طبق رز + جزرة",620],["خضار مشوي بالفرن + فراخ + نص طبق رز + ثمرة فاكهة صغيرة",630],["عدس أصفر + سلطة + رغيف صغير + زبادي + برتقالة",630],["شاورما فراخ بيتي + نص رغيف + سلطة + ملعقة طحينة + جزر وخيار",620],["فراخ مشوية (كف ونص) + بطاطس مسلوقة متوسطة + سلطة بملعقة زيت صغيرة + رغيف صغير",600],["أرز بالخضار (كوباية ونص) + صدر فراخ مشوي (كف إيدك) + سلطة + برتقالة",635],["كشري (طبق متوسط حوالي 350 جم) + سلطة + بيضة مسلوقة",600],["صينية بطاطس بالفراخ (بطاطس 200 جم + كف إيدك فراخ) + سلطة + رغيف صغير + برتقالة",625]];
+var S=[["زبادي كوباية + موزة",200],["تفاحة + ملعقة زبدة فول سوداني",195],["جزرة + 7 معالق حمص",200],["فشار بدون زيت (5 كوبايات) + تمرتين",200],["بيضتين مسلوقتين + تفاحة صغيرة",205],["جبنة قريش كوباية + خيار + تفاحة صغيرة",200],["3 تمرات + كوباية لبن صغيرة (150 مل) + 4 حبات لوز",195],["موزة + كوباية لبن صغيرة (150 مل)",190],["3 معالق لبنة + جزرة وخيار + توستة",215],["زبادي كوباية + ملعقة عسل + 4 حبات لوز",195]];
+var D=[["جبنة قريش كوباية + سلطة كبيرة + رغيف صغير + تفاحة",440],["سلطة تونة (علبة كاملة) + خس + رغيف صغير + 5 زيتون",425],["أومليت بيضتين + سلطة + توستتين",435],["زبادي كوباية + خيار + جرجير + بيضتين مسلوقتين + رغيف صغير + جزرة",430],["شوربة خضار + بيضتين + توستتين",425],["ساندوتش فراخ مشوية برغيف صغير + سلطة + خيار",430],["سلطة فراخ مشوية بزبادي + رغيف صغير + 5 زيتون",425],["سمك مشوي + خضار + رغيف صغير + سلطة",430],["فول (كوباية) بملعقة زيت صغيرة + سلطة + رغيف صغير + جزر وخيار",420],["بيضتين مسلوقتين + قريش نص كوباية + خيار وطماطم + 3 توست",440],["خضار سوتيه (كوباية ونص) + صدر فراخ (كف إيدك) + رغيف صغير + سلطة",425]];
+var R=[["-",0]];
+var DATA={b:B,l:L,s:S,d:D,r:R},K,NAMES,TITLES,BF=false;
+["b","l","s","d","r"].forEach(function(k){DATA[k]=DATA[k].map(function(o){return[o[0],o[1],o[2]?1:0]})});
+var BASE=JSON.stringify({b:DATA.b,l:DATA.l,s:DATA.s,d:DATA.d});
+function okMeals(m){if(!m||typeof m!=="object")return false;var ks=["b","l","s","d"];for(var i=0;i<4;i++){var a=m[ks[i]];if(!Array.isArray(a)||!a.length)return false;for(var j=0;j<a.length;j++){var o=a[j];if(!o||typeof o.n!=="string"||!o.n.trim()||typeof o.c!=="number"||!isFinite(o.c)||o.c<0||o.c>3000)return false}}return true}
+function applyMeals(m,nr){if(!okMeals(m))return;var ks=["b","l","s","d"],nd={},cl={};
+ ks.forEach(function(k){nd[k]=m[k].map(function(o){return[String(o.n).trim().slice(0,150),Math.round(o.c),k==="b"&&o.p?1:0]});cl[k]=m[k]});
+ var s=JSON.stringify(nd);if(s===BASE)return;BASE=s;ks.forEach(function(k){DATA[k]=nd[k]});
+ try{localStorage.setItem("gogo_meals",JSON.stringify(cl))}catch(e){}
+ if(nr)return;var st0=step;restorePicks();step=Math.min(st0,step);render(false)}
+function loadMeals(){try{var m=JSON.parse(localStorage.getItem("gogo_meals")||"null");if(m)applyMeals(m,true)}catch(e){}}
+BF=false;
+var pick={b:null,l:null,s:null,d:null,r:null},step=0,busy=false;
+function applyBF(){
+ K=BF?["b","l","s","d","r"]:["b","l","s","d"];
+ NAMES=["الفطار","الغدا","السناك","العشا"].concat(BF?["الرضاعة"]:[]);
+ TITLES=["اختاري فطارك","اختاري غداك","اختاري سناك","اختاري عشاك"].concat(BF?["اختاري إضافة الرضاعة"]:[]);
+ TARGET=1700;MIN=1600;MAX=1800;
+ $("tg").textContent="هدف اليوم 1600 لـ 1800";
+ $("bf").checked=BF;$("bfn").hidden=!BF;
+}
+function bfBind(){$("bf").onchange=function(){BF=this.checked;try{localStorage.setItem("gogo_bf",BF?"1":"0")}catch(e){}
+ pick={b:null,l:null,s:null,d:null,r:null};DAY.picks={};DAY.status={};DAY.swap={};DAY.times={};DAY.bf=BF;step=0;applyBF();saveDay();render(true);window.scrollTo(0,0)}}
+var $=function(i){return document.getElementById(i)};
+var reduce=window.matchMedia&&matchMedia("(prefers-reduced-motion:reduce)").matches;
+function tot(){var t=0;K.forEach(function(k){if(pick[k]!==null)t+=DATA[k][pick[k]][1]});return t}
+function countTo(el,to,dec){
+ var from=parseFloat(el.dataset.v||0);el.dataset.v=to;
+ if(reduce){el.textContent=dec?to.toFixed(dec):Math.round(to);return}
+ var t0=performance.now();
+ (function f(n){var p=Math.min((n-t0)/800,1),e=1-Math.pow(1-p,3),v=from+(to-from)*e;
+  el.textContent=dec?v.toFixed(dec):Math.round(v);if(p<1)requestAnimationFrame(f)})(t0);
+}
+function ring(){
+ var t=tot();countTo($("tot"),t);
+ $("fg").style.strokeDashoffset=276.5*(1-Math.min(t/MAX,1));
+ $("ringbox").classList.toggle("over",t>MAX);
+ var m;
+ if(pick.b===null)m="ابدئي باختيار فطارك";
+ else if(t>MAX)m="زيادة "+(t-MAX)+" سعر، غيري حاجة أخف";
+ else if(step>=K.length)m=t<MIN?"قليل شوية، زودي حاجة":"يومك مظبوط على الخطة";
+ else m="فاضلك حوالي "+Math.max(0,TARGET-t)+" سعر";
+ $("msg").textContent=m;
+}
+function ripple(e,b){
+ var r=b.getBoundingClientRect(),s=document.createElement("span"),d=Math.max(r.width,r.height)*2;
+ s.className="rip";s.style.width=s.style.height=d+"px";
+ s.style.left=((e.clientX||r.left+r.width/2)-r.left-d/2)+"px";s.style.top=((e.clientY||r.top+r.height/2)-r.top-d/2)+"px";
+ b.appendChild(s);setTimeout(function(){s.remove()},700);
+}
+function go(n){
+ if(busy)return;busy=true;var st=$("stage");
+ st.firstChild&&st.firstChild.classList.add("stg-out");
+ setTimeout(function(){step=n;render(true);busy=false;if(n>=K.length)fin()},reduce?0:250);
+}
+function render(anim){
+ var c=$("chips");c.innerHTML="";
+ K.forEach(function(k,i){var b=document.createElement("button");b.className="chip"+(i===step?" on":"")+(pick[k]!==null&&i!==step?" done":"");b.textContent=NAMES[i];
+  b.onclick=function(){if(i!==step&&(i===0||pick.b!==null))go(i)};c.appendChild(b)});
+ var st=$("stage");st.innerHTML="";
+ if(step>=K.length){summary(st);ring();return}
+ var k=K[step],card=document.createElement("div");card.className="card"+(anim?" stg-in":"");
+ card.innerHTML="<h2>"+TITLES[step]+"</h2>";
+ if(step===0)card.innerHTML+='<p class="hint">السعرات مكتوبة جنب كل اختيار، وراقبي سعرات يومك فوق. وخليكي ملتزمة بالكميات (شوفي مسطرة الكميات تحت).</p>';
+ else if(step===1&&pick.b!==null&&!DATA.b[pick.b][3])card.innerHTML+='<div class="note">'+(DATA.b[pick.b][2]?"فطارك فيه بروتين كويس.":"فطارك بروتينه قليل، فخدي بروتين كويس في الغدا والعشا.")+'</div>';
+ else card.innerHTML+='<p class="hint">اختاري واحد، وراقبي سعرات يومك فوق.</p>';
+ var box=document.createElement("div");box.className="opts";
+ DATA[k].forEach(function(o,i){
+  if(o[3]&&pick[k]!==i)return;var b=document.createElement("button");
+  b.className="opt in"+(pick[k]===i?" sel":"");
+  b.style.animationDelay=(i*55+(anim?150:0))+"ms";
+  b.innerHTML='<i class="ck"></i><span>'+o[0]+'</span><small>'+o[1]+' سعر</small>';
+  b.onclick=function(e){if(busy)return;ripple(e,b);setPick(k,i);ring();
+   Array.prototype.forEach.call(box.children,function(x){x.classList.remove("sel")});b.classList.add("sel");
+   setTimeout(function(){go(step+1)},650)};
+  box.appendChild(b)});
+ card.appendChild(box);st.appendChild(card);ring();
+}
+function summary(st){
+ var t=tot(),card=document.createElement("div");card.className="card stg-in";
+ var h='<p class="done-t">يومك جاهز</p>';
+ K.forEach(function(k,i){var o=DATA[k][pick[k]];h+='<div class="row rs" style="animation-delay:'+(.3+i*.15)+'s"><span><b style="color:var(--main)">'+NAMES[i]+':</b> '+o[0]+'</span><b>'+o[1]+'</b></div>'});
+ h+='<div class="row rs" style="animation-delay:.95s"><span><b>الإجمالي</b></span><b>'+t+' سعر</b></div>';
+ card.innerHTML=h;
+ var r=document.createElement("button");r.className="ghost";r.textContent="غيّري اختياراتك";
+ r.onclick=function(){pick={b:null,l:null,s:null,d:null,r:null};DAY.picks={};DAY.status={};DAY.swap={};DAY.times={};saveDay();go(0)};
+ card.appendChild(r);card.appendChild(adhBlock());st.appendChild(card);
+}
+function fin(){
+ if(tot()>MAX||reduce)return;
+ var rb=$("ringbox");rb.classList.remove("pulse");void rb.offsetWidth;rb.classList.add("pulse");
+ var cols=["#ff7fb0","#b57bf0","#ffd6e7","#ffe27a","#9be8cf"];
+ for(var i=0;i<46;i++){var e=document.createElement("i");e.className="conf";var a=Math.random()*6.283,d=120+Math.random()*190;
+  e.style.setProperty("--dx",Math.cos(a)*d+"px");e.style.setProperty("--dy",(Math.sin(a)*d+140)+"px");e.style.setProperty("--r",(Math.random()*900-450)+"deg");
+  e.style.background=cols[i%5];e.style.animationDelay=Math.random()*.15+"s";document.body.appendChild(e);setTimeout(function(x){x.remove()},2200,e)}
+}
+// tabs
+function pill(b){var p=$("pill");p.style.width=b.offsetWidth+"px";p.style.transform="translateX("+b.offsetLeft+"px)"}
+document.querySelectorAll("nav button").forEach(function(b){b.onclick=function(){
+ document.querySelectorAll("nav button,section").forEach(function(e){e.classList.remove("on")});
+ b.classList.add("on");$(b.dataset.t).classList.add("on");pill(b);window.scrollTo(0,0);
+ if(b.dataset.t==="track")showW();if(b.dataset.t==="train")renderTrain()}});
+window.addEventListener("resize",function(){pill(document.querySelector("nav button.on"))});
+// weight
+var W=[];try{W=JSON.parse(localStorage.getItem("gogo_w")||"[]")}catch(e){}
+if(!Array.isArray(W))W=[];
+W=W.filter(function(x){return x&&typeof x.v==="number"&&isFinite(x.v)});
+var editI=-1,delI=-1;
+function saveW(){try{localStorage.setItem("gogo_w",JSON.stringify(W))}catch(e){}}
+var KSA=-new Date().getTimezoneOffset()*6e4;
+function isoToday(){var n=new Date(Date.now()+KSA),z=function(a){return(a<10?"0":"")+a};return n.getUTCFullYear()+"-"+z(n.getUTCMonth()+1)+"-"+z(n.getUTCDate())}
+function fmtD(x){
+ if(x.t){var p=x.t.split("-");try{return new Date(+p[0],+p[1]-1,+p[2]).toLocaleDateString("ar-EG",{day:"numeric",month:"long"})}catch(e){return x.t}}
+ return x.d||"";
+}
+function chart(){
+ var box=$("chart");
+ if(W.length<2){box.innerHTML='<p class="hint" style="margin:0">الرسم البياني بيظهر بعد ما تسجلي قراءتين.</p>';return}
+ var a=W.slice(-30),GOAL=55,
+  lo=Math.floor(Math.min(GOAL,Math.min.apply(null,a.map(function(x){return x.v})))-1),
+  hi=Math.ceil(Math.max(62,Math.max.apply(null,a.map(function(x){return x.v})))+1),
+  L=32,R=8,T=10,B=8,w=320,h=150,iw=w-L-R,ih=h-T-B,
+  X=function(i){return L+(a.length===1?iw/2:iw*i/(a.length-1))},
+  Y=function(v){return T+ih*(hi-v)/(hi-lo)},
+  g="";
+ [lo,Math.round((lo+hi)/2),hi].forEach(function(t){g+='<line class="gl" x1="'+L+'" x2="'+(w-R)+'" y1="'+Y(t)+'" y2="'+Y(t)+'"/><text class="lb" x="'+(L-5)+'" y="'+(Y(t)+3)+'" text-anchor="end">'+t+'</text>'});
+ g+='<line class="goal" x1="'+L+'" x2="'+(w-R)+'" y1="'+Y(GOAL)+'" y2="'+Y(GOAL)+'"/><text class="gt" x="'+(w-R)+'" y="'+(Y(GOAL)-4)+'" text-anchor="end">الهدف '+GOAL+'</text>';
+ g+='<polyline class="ln" points="'+a.map(function(x,i){return X(i).toFixed(1)+","+Y(x.v).toFixed(1)}).join(" ")+'"/>';
+ a.forEach(function(x,i){g+='<circle class="pt" cx="'+X(i).toFixed(1)+'" cy="'+Y(x.v).toFixed(1)+'" r="3.5"/>'});
+ box.innerHTML='<svg viewBox="0 0 '+w+' '+h+'" dir="ltr" role="img" aria-label="رسم بياني للوزن">'+g+'</svg>';
+}
+function renderHist(){
+ var h=$("hist");h.innerHTML="";
+ for(var i=W.length-1;i>=0;i--)(function(i){
+  var x=W[i],r=document.createElement("div");r.className="row wr"+(editI===i?" ed":"");
+  var d=i>0?Math.round((x.v-W[i-1].v)*10)/10:0,
+   df=d?'<small class="df '+(d<0?"dn":"up")+'" dir="ltr">'+(d>0?"+":"\u2212")+Math.abs(d).toFixed(1)+"</small>":"";
+  r.innerHTML="<span>"+fmtD(x)+'</span><span class="wv">'+df+"<b>"+x.v+" كجم</b></span>";
+  var ac=document.createElement("span");ac.className="ac";
+  var eb=document.createElement("button");eb.textContent=editI===i?"إلغاء":"تعديل";eb.setAttribute("aria-label","تعديل القراءة");
+  eb.onclick=function(){
+   if(editI===i){editI=-1;$("w").value="";$("save").textContent="سجّلي"}
+   else{editI=i;delI=-1;$("w").value=x.v;$("save").textContent="حفظ التعديل";$("w").focus()}
+   $("werr").hidden=true;renderHist()};
+  var db=document.createElement("button");db.textContent=delI===i?"تأكيد الحذف":"حذف";db.className=delI===i?"arm":"";db.setAttribute("aria-label","حذف القراءة");
+  db.onclick=function(){
+   if(delI===i){delRemoteW(W[i]);W.splice(i,1);if(editI===i){editI=-1;$("w").value="";$("save").textContent="سجّلي"}else if(editI>i)editI--;delI=-1;saveW();showW(true)}
+   else{delI=i;renderHist();setTimeout(function(){if(delI===i){delI=-1;renderHist()}},3500)}};
+  ac.appendChild(eb);ac.appendChild(db);r.appendChild(ac);h.appendChild(r)})(i);
+}
+function showW(keep){
+ renderHist();chart();cheer();
+ var cur=W.length?W[W.length-1].v:60,p=Math.max(0,Math.min(100,(60-cur)/5*100));
+ if(keep)$("pb").style.width=p+"%";else{$("pb").style.width="0";setTimeout(function(){$("pb").style.width=p+"%"},60)}
+ countTo($("kg"),Math.max(0,60-cur),1);
+ $("pt").textContent=W.length?"كيلو نزلتيهم. فاضل "+Math.max(0,cur-55).toFixed(1)+" كجم للهدف.":"لسه مسجلتيش وزن. من 60 كجم للهدف 55.";
+}
+$("save").onclick=function(){
+ var v=Math.round(parseFloat($("w").value)*10)/10,er=$("werr");
+ if(!v||v<30||v>150){er.textContent="اكتبي وزن بين 30 و150 كجم.";er.hidden=false;return}
+ er.hidden=true;
+ if(editI>=0&&W[editI]){if(!confirm("تعدلي الوزن من "+W[editI].v+" إلى "+v+" كجم؟"))return;W[editI].v=v;syncW(W[editI]);editI=-1;$("save").textContent="سجّلي"}
+ else{var t=isoToday(),last=W[W.length-1];
+  if(last&&last.t===t){if(last.v!==v&&!confirm("سجلتي النهاردة "+last.v+" كجم. تستبدليها بـ "+v+" كجم؟"))return;last.v=v;syncW(last)}else{var nw={t:t,v:v};W.push(nw);syncW(nw)}}
+ delI=-1;saveW();$("w").value="";showW(true)};
+var HEAD="<g class=\"hd\"><path d=\"M20 46 C13 18 24 6 37 15 C43 19 47 26 49 33Z\" fill=\"#ffc4dc\" stroke=\"#6b2c52\" stroke-width=\"3\" stroke-linejoin=\"round\"/><path d=\"M27 36 C25 25 28 20 34 23 C37 25 39 28 40 31Z\" fill=\"#ff8fbd\"/><path d=\"M100 46 C107 18 96 6 83 15 C77 19 73 26 71 33Z\" fill=\"#ffc4dc\" stroke=\"#6b2c52\" stroke-width=\"3\" stroke-linejoin=\"round\"/><path d=\"M93 36 C95 25 92 20 86 23 C83 25 81 28 80 31Z\" fill=\"#ff8fbd\"/><ellipse cx=\"60\" cy=\"58\" rx=\"46\" ry=\"35\" fill=\"#ffd6e7\" stroke=\"#6b2c52\" stroke-width=\"3\"/><ellipse cx=\"60\" cy=\"70\" rx=\"21\" ry=\"13\" fill=\"#fff\"/><circle cx=\"28\" cy=\"68\" r=\"6\" fill=\"#ff7fb0\" opacity=\".5\"/><circle cx=\"92\" cy=\"68\" r=\"6\" fill=\"#ff7fb0\" opacity=\".5\"/><g class=\"eye\"><ellipse cx=\"42\" cy=\"56\" rx=\"7\" ry=\"8\" fill=\"#fff\" stroke=\"#6b2c52\" stroke-width=\"2\"/><g class=\"pu\"><circle cx=\"42\" cy=\"57\" r=\"5\" fill=\"#3a1a30\"/><circle cx=\"40.2\" cy=\"54.8\" r=\"1.8\" fill=\"#fff\"/></g></g><g class=\"eye\"><ellipse cx=\"78\" cy=\"56\" rx=\"7\" ry=\"8\" fill=\"#fff\" stroke=\"#6b2c52\" stroke-width=\"2\"/><g class=\"pu\"><circle cx=\"78\" cy=\"57\" r=\"5\" fill=\"#3a1a30\"/><circle cx=\"76.2\" cy=\"54.8\" r=\"1.8\" fill=\"#fff\"/></g></g><path d=\"M60 67 C57.5 62.5 52.5 65.5 55.8 69.3 L60 73 L64.2 69.3 C67.5 65.5 62.5 62.5 60 67Z\" fill=\"#ff5c9a\"/><path d=\"M52 77 Q56 81.5 60 76.5 Q64 81.5 68 77\" fill=\"none\" stroke=\"#6b2c52\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><g transform=\"translate(90 21) rotate(14)\"><path d=\"M0 0 C-15-11 -19 8 0 5Z\" fill=\"#b57bf0\" stroke=\"#6b2c52\" stroke-width=\"2\" stroke-linejoin=\"round\"/><path d=\"M0 0 C15-11 19 8 0 5Z\" fill=\"#b57bf0\" stroke=\"#6b2c52\" stroke-width=\"2\" stroke-linejoin=\"round\"/><circle cx=\"0\" cy=\"3\" r=\"4\" fill=\"#8f55d8\" stroke=\"#6b2c52\" stroke-width=\"2\"/><circle cx=\"-10\" cy=\"1\" r=\"1.4\" fill=\"#fff\"/><circle cx=\"10\" cy=\"1\" r=\"1.4\" fill=\"#fff\"/></g></g>",PAWS="<g fill=\"#ffd6e7\" stroke=\"#6b2c52\" stroke-width=\"2.6\"><ellipse cx=\"34\" cy=\"13\" rx=\"12\" ry=\"9\"/><ellipse cx=\"86\" cy=\"13\" rx=\"12\" ry=\"9\"/></g><g fill=\"#ff9fc6\"><ellipse cx=\"34\" cy=\"15\" rx=\"5\" ry=\"3.6\"/><ellipse cx=\"86\" cy=\"15\" rx=\"5\" ry=\"3.6\"/><circle cx=\"29\" cy=\"10\" r=\"1.7\"/><circle cx=\"34\" cy=\"8.5\" r=\"1.7\"/><circle cx=\"39\" cy=\"10\" r=\"1.7\"/><circle cx=\"81\" cy=\"10\" r=\"1.7\"/><circle cx=\"86\" cy=\"8.5\" r=\"1.7\"/><circle cx=\"91\" cy=\"10\" r=\"1.7\"/></g>";
+function mk(c,vb,inner){return'<svg class="'+c+'" viewBox="'+vb+'" aria-hidden="true">'+inner+'</svg>'}
+[].forEach.call(document.querySelectorAll(".peek"),function(e){e.innerHTML=mk("mh","0 0 120 96",HEAD)+mk("mp","0 0 120 24",PAWS)+(e.dataset.say?'<span class="bub">'+e.dataset.say+'</span>':"")});
+$("spm").innerHTML=mk("","0 0 120 96",HEAD);
+function look(x,y){[].forEach.call(document.querySelectorAll(".peek,.sp3d"),function(p){var r=p.getBoundingClientRect(),dx=Math.max(-1,Math.min(1,(x-r.left-r.width/2)/180)),dy=Math.max(-1,Math.min(1,(y-r.top-r.height/2)/180));[].forEach.call(p.querySelectorAll(".pu"),function(u){u.setAttribute("transform","translate("+dx*2.6+" "+dy*2.2+")")})})}
+addEventListener("pointermove",function(e){look(e.clientX,e.clientY)},{passive:true});addEventListener("pointerdown",function(e){look(e.clientX,e.clientY)},{passive:true});
+// petals
+var pc=document.createElement("div");pc.className="petals";document.body.appendChild(pc);
+var HS=["\u2665","\u273F","\u2605","\u2661","\u2729"],HC=["#ff7fb0","#b57bf0","#ffb3d1","#ff5c9a","#c9a8ff"];
+if(!reduce)for(var i=0;i<26;i++){var p=document.createElement("i");p.className="petal";p.textContent=HS[i%5];var z=12+Math.random()*14;
+ p.style.cssText="left:"+Math.random()*100+"vw;font-size:"+z+"px;color:"+HC[i%5]+";animation-duration:"+(14+Math.random()*14)+"s;animation-delay:-"+Math.random()*20+"s";pc.appendChild(p)}
+// splash
+var sp=$("splash");function hideSp(){sp.classList.add("hide");setTimeout(function(){sp.remove()},900)}
+sp.onclick=hideSp;setTimeout(hideSp,reduce?0:2800);
+
+function tsv(){return firebase.firestore.FieldValue.serverTimestamp()}
+function saveDay(){DAY.planned=tot();try{localStorage.setItem("gogo_day",JSON.stringify(DAY))}catch(e){}
+ if(CLOUD){var p=JSON.parse(JSON.stringify(DAY));p.updatedAt=tsv();track(DB.collection("days").doc(DAY.date).set(p))}}
+function newDay(){return{date:dayKey(),bf:BF,picks:{},status:{},swap:{},water:0,train:{done:[],min:0,at:{}},steps:0,stepsAt:0,wlog:[],times:{}}}
+function normDay(r){return{date:r.date||dayKey(),bf:!!r.bf,picks:r.picks||{},status:r.status||{},swap:r.swap||{},water:+r.water||0,train:r.train&&Array.isArray(r.train.done)?{done:r.train.done,min:+r.train.min||0,at:r.train.at||{}}:{done:[],min:0,at:{}},steps:+r.steps||0,stepsAt:+r.stepsAt||0,wlog:Array.isArray(r.wlog)?r.wlog:[],times:r.times||{}}}
+function loadLocalDay(){try{var d=JSON.parse(localStorage.getItem("gogo_day")||"null");if(d&&d.date===dayKey())return normDay(d)}catch(e){}return newDay()}
+function restorePicks(){pick={b:null,l:null,s:null,d:null,r:null};var P=DAY.picks||{};
+ if(Object.keys(P).length){BF=!!DAY.bf;try{localStorage.setItem("gogo_bf",BF?"1":"0")}catch(e){}}
+ applyBF();K.forEach(function(k){var p=P[k];if(!p)return;var a=DATA[k],ix=-1;if(typeof p.n==="string"&&p.n){for(var j=0;j<a.length;j++)if(a[j][0]===p.n){ix=j;break}if(ix<0&&typeof p.c==="number"){a.push([p.n,p.c,0,1]);ix=a.length-1}}if(ix<0&&typeof p.i==="number"&&a[p.i]&&!a[p.i][3])ix=p.i;if(ix>=0)pick[k]=ix});
+ step=0;while(step<K.length&&pick[K[step]]!==null)step++}
+function setPick(k,i){pick[k]=i;DAY.picks[k]={i:i,n:DATA[k][i][0],c:DATA[k][i][1]};delete DAY.status[k];delete DAY.swap[k];DAY.times["p"+k]=Date.now();delete DAY.times["s"+k];delete DAY.times["x"+k];DAY.bf=BF;saveDay()}
+function refreshAll(){restorePicks();render(false);renderWater();showW(true);renderTrain()}
+// water
+var WM=["ابدئي يومك بكوباية مياه","كوباية وعدّت، كملي","كوبايتين، ماشية كويس","3 كوبايات، حلو أوي","4 كوبايات، نص الطريق وإنتي شاطرة","5 كوبايات، فاضل القليل","6، قربتي جدًا","كوباية واحدة وتخلصي!"];
+function renderWater(cel){var g=$("glasses");g.innerHTML="";var n=DAY.water;
+ for(var i=1;i<=WGOAL;i++)(function(i){var b=document.createElement("button");b.className="gls"+(i<=n?" on":"");b.setAttribute("aria-label","كوباية "+i);b.innerHTML="<i></i>";
+  b.onclick=function(){DAY.water=(DAY.water===i)?i-1:i;var L=(DAY.wlog||[]).slice(0,DAY.water);while(L.length<DAY.water)L.push(Date.now());DAY.wlog=L;saveDay();renderWater(DAY.water>=WGOAL)};g.appendChild(b)})(i);
+ $("wsub").textContent=(n*250)+" مل من "+(WGOAL*250)+" مل (كل كوباية 250 مل). دوسي على الكوباية كل ما تشربي.";
+ $("wmsg").textContent=n>=WGOAL?"برافو عليكي! خلصتي مياه النهارده، جسمك بيشكرك":(WM[n]||"كملي، قربتي");
+ if(cel&&!reduce)fin()}
+// meal adherence
+function adhBlock(){var w=document.createElement("div");
+ w.innerHTML='<h2 style="margin-top:18px">أكلتي إيه فعلًا؟</h2><p class="hint">سجّلي بصدق، مفيش حد هيحاسبك. ده اللي بيخلينا نظبط الخطة ليكي.</p>';
+ K.forEach(function(k,i){var st=DAY.status[k]||"",sw=DAY.swap[k]||{},r=document.createElement("div");r.className="ad";
+  r.innerHTML='<div class="adn"><b>'+NAMES[i]+'</b> <span>'+DATA[k][pick[k]][0]+'</span></div>';
+  var bs=document.createElement("div");bs.className="adb";
+  [["ate","أكلته"],["changed","غيرته"],["skipped","ما أكلتش"]].forEach(function(o){var b=document.createElement("button");b.className="s-"+o[0]+(st===o[0]?" on":"");b.textContent=o[1];
+   b.onclick=function(){DAY.status[k]=o[0];if(o[0]!=="changed")delete DAY.swap[k];DAY.times["s"+k]=Date.now();saveDay();var nw=adhBlock();w.replaceWith(nw)};bs.appendChild(b)});
+  r.appendChild(bs);
+  if(st==="changed"){var f=document.createElement("div");f.className="sw";
+   f.innerHTML='<input type="text" placeholder="كلتي إيه بدالها؟" maxlength="120"><button class="go">حفظ</button>';
+   f.children[0].value=sw.text||"";
+   f.children[1].onclick=function(){var oc=(DAY.swap[k]||{}).cal,o={text:f.children[0].value.slice(0,120)};if(oc>0)o.cal=oc;DAY.swap[k]=o;DAY.times["x"+k]=Date.now();saveDay();this.textContent="تم"};r.appendChild(f)}
+  w.appendChild(r)});
+ var vals=K.map(function(k){return DAY.status[k]||""}),m=document.createElement("div");m.className="note";m.style.marginTop="12px";
+ if(vals.every(function(v){return v==="ate"}))m.textContent="التزمتي بكل وجباتك النهارده، تعبك شغال.";
+ else if(vals.some(function(v){return v==="changed"||v==="skipped"}))m.textContent="عادي، يوم واحد مش هيبوّظ حاجة. المهم تكملي وتسجلي.";
+ else m.hidden=true;
+ w.appendChild(m);return w}
+// weight cheer
+function cheer(){var e=$("cheer"),n=W.length,m;
+ if(!n)m="أول خطوة إنك تسجلي وزنك. أي رقم هيبقى نقطة بداية.";
+ else{var cur=W[n-1].v,lost=Math.round((60-cur)*10)/10,d=n>1?Math.round((cur-W[n-2].v)*10)/10:0;
+  if(cur<=55)m="وصلتي لهدفك! تعبك وصبرك جابوا نتيجة.";
+  else if(n>1&&d<-0.8)m="نزلتي "+Math.abs(d)+" كجم، وده أسرع من اللازم. متقلّليش الأكل وكلي كل وجباتك.";else if(n>1&&d<0)m="نزلتي "+Math.abs(d)+" كجم عن آخر مرة. كملي كده.";
+  else if(n>1&&d>0.5)m="الوزن بيتذبذب بسبب المياه والملح والأكل، مش دهون بالسرعة دي. ارجعي لخطتك وكملي.";
+  else m=n>1?"الوزن ثابت الأسبوع ده، وده طبيعي أحيانًا. الاتجاه العام هو المهم.":"بدأتي، وده أصعب جزء.";
+  if(lost>=1)m+=" إجمالي اللي نزلتيه: "+lost+" كجم.";}
+ e.textContent=m}
+// firebase sync
+function wDoc(x){return DB.collection("weights").doc(x.t)}
+function syncW(x){if(CLOUD&&x&&x.t)track(wDoc(x).set({t:x.t,v:x.v,updatedAt:tsv()}))}
+function delRemoteW(x){if(CLOUD&&x&&x.t)track(wDoc(x).delete())}
+function dayKey(){var d=new Date(Date.now()-SET.cutoff*36e5+KSA),z=function(a){return(a<10?"0":"")+a};return d.getUTCFullYear()+"-"+z(d.getUTCMonth()+1)+"-"+z(d.getUTCDate())}
+function sj(o){return JSON.stringify(o,function(k,v){if(v&&typeof v==="object"&&!Array.isArray(v)){var r={};Object.keys(v).sort().forEach(function(x){r[x]=v[x]});return r}return v})}
+function loadSet(){try{var c=JSON.parse(localStorage.getItem("gogo_set")||"null");if(c){SET.cutoff=c.cutoff>=0?c.cutoff:5;SET.trainDays=c.trainDays||null;SET.waterGoal=c.waterGoal>=1?c.waterGoal:8;SET.stepsGoal=c.stepsGoal>=1000?c.stepsGoal:8000;SET.msg=c.msg||"";WGOAL=SET.waterGoal}}catch(e){}}
+function applySet(r){r=r||{};var c=r.cutoff;SET.cutoff=(c>=0&&c<=12)?+c:5;SET.trainDays=Array.isArray(r.trainDays)&&r.trainDays.length?r.trainDays:null;SET.waterGoal=(+r.waterGoal>=1&&+r.waterGoal<=20)?+r.waterGoal:8;SET.stepsGoal=+r.stepsGoal>=1000?+r.stepsGoal:8000;SET.msg=String(r.msg||"");
+ WGOAL=SET.waterGoal;try{localStorage.setItem("gogo_set",JSON.stringify(SET))}catch(e){}SETLOADED=true;showMsg();renderWater();renderTrain();checkSetup();chkDay()}
+function showMsg(){var e=$("dmsg");e.hidden=!SET.msg;e.textContent=SET.msg}
+function chkDay(){if(DAY&&DAY.date!==dayKey()){DAY=newDay();refreshAll();if(CLOUD)pullAll()}}
+var DN=["الأحد","الإثنين","الثلاثاء","الأربع","الخميس","الجمعة","السبت"];
+function schTxt(){if(!SET.trainDays)return"";var dw=new Date(DAY.date+"T12:00:00").getDay();return"أيام تمرينك: "+SET.trainDays.slice().sort().map(function(x){return DN[x]}).join(" و")+". "+(SET.trainDays.indexOf(dw)>=0?"النهارده يوم تمرين. ":"النهارده راحة. ")}
+function buildSetup(){var box=$("sdays"),ch=[];box.innerHTML="";
+ [6,0,1,2,3,4,5].forEach(function(dw){var b=document.createElement("button");b.className="opt";b.innerHTML='<i class="ck"></i><span></span>';b.children[1].textContent=DN[dw];
+  b.onclick=function(){var i=ch.indexOf(dw);if(i>=0){ch.splice(i,1);b.classList.remove("sel")}else{ch.push(dw);b.classList.add("sel")}$("ssave").disabled=ch.length<3};box.appendChild(b)});
+ $("ssave").disabled=true;
+ $("ssave").onclick=function(){if(!confirm("تثبتي أيام التمرين دي؟"))return;SET.trainDays=ch.slice();try{localStorage.setItem("gogo_set",JSON.stringify(SET))}catch(e){}
+  if(CLOUD)DB.collection("settings").doc("plan").set({trainDays:SET.trainDays},{merge:true}).catch(function(){});checkSetup();renderTrain()}}
+function checkSetup(){var m=$("setup"),need=!SET.trainDays&&(!DB||(CLOUD&&SETLOADED));if(need&&m.hidden)buildSetup();m.hidden=!need}
+var unDay=null,watching=false;
+function startWatch(){if(unDay)unDay();
+ unDay=DB.collection("days").doc(DAY.date).onSnapshot(function(d){if(d.metadata.hasPendingWrites)return;var nd=null;if(d.exists)nd=normDay(d.data());else if(!d.metadata.fromCache)nd=newDay();
+  if(nd&&sj(nd)!==sj(DAY)){DAY=nd;try{localStorage.setItem("gogo_day",JSON.stringify(DAY))}catch(e){}refreshAll()}});
+ if(watching)return;watching=true;
+ DB.collection("settings").doc("plan").onSnapshot(function(d){applySet(d.exists?d.data():{})});
+ DB.collection("settings").doc("meals").onSnapshot(function(d){if(d.metadata.hasPendingWrites)return;if(d.exists)applyMeals(d.data())});
+ DB.collection("weights").onSnapshot(function(q){if(q.metadata.hasPendingWrites)return;var rem={};q.forEach(function(d){var r=d.data();if(r&&r.t&&typeof r.v==="number")rem[r.t]={t:r.t,v:r.v}});
+  var nw=W.filter(function(x){return!x.t}).concat(Object.keys(rem).sort().map(function(t){return rem[t]}));if(sj(nw)!==sj(W)){W=nw;saveW();showW(true)}})}
+var WKD={};
+function isoAgo(n){var d=new Date(Date.now()-SET.cutoff*36e5+KSA-n*864e5),z=function(a){return(a<10?"0":"")+a};return d.getUTCFullYear()+"-"+z(d.getUTCMonth()+1)+"-"+z(d.getUTCDate())}
+var EX=[["sq","سكوات على كرسي","h","الضهر والكتف والرجلين"],["wp","ضغط على الحيطة","h","الضهر والكتف والرجلين"],["gb","رفع الحوض","h","الضهر والكتف والرجلين"],["br","سحب بزجاجتين","h","الضهر والكتف والرجلين"],["rf","فتح الكتف","h","الضهر والكتف والرجلين"],["lr","رفع جانبي بزجاجتين","h","الضهر والكتف والرجلين"],["gl","ضغط الرجل","g","أجهزة الجيم"],["gc","ضغط الصدر","g","أجهزة الجيم"],["gr","سحب أفقي","g","أجهزة الجيم"],["gd","فتح الكتف الخلفي","g","أجهزة الجيم"],["gs","رفع جانبي جهاز","g","أجهزة الجيم"],["gh","تبعيد الفخذ","g","أجهزة الجيم"],["gt","رفع الحوض جهاز","g","أجهزة الجيم"],["tm","التريد ميل","g","التريد ميل"],["db","تنفس عميق مع شد البطن","c","البطن"],["pk","بلانك على الركب","c","البطن"],["dd","حشرة ميتة","c","البطن"],["bd","دراع ورجل عكس بعض","c","البطن"]],AM=0;
+var MODE="h";try{MODE=localStorage.getItem("gogo_mode")==="g"?"g":"h"}catch(e){}
+function stGoal(){var g=(SET.stepsGoal||8000).toLocaleString("en-US");$("sgoal").textContent="الهدف "+g+" خطوة.";var tg=$("tmg");if(tg)tg.textContent=g;
+ $("stip").textContent=g+" خطوة كل يوم. ممكن تقسميهم، 10 دقايق بعد كل وجبة بتفرق. وكل ما مشيتي بسرعة تخليكي تتنفسي أسرع شوية، فايدته أكبر."+(MODE==="g"?" وفي الجيم كمّلي خطواتك على التريد ميل.":"")}
+function durTxt(){$("tdt").innerHTML=MODE==="g"?"<b>مدة تمرين الجيم:</b> 35 لـ 40 دقيقة على الأجهزة غير التريد ميل، جولتين لـ 3 من كل جهاز، وارتاحي دقيقة بينهم.":"<b>مدة تمرين البيت:</b> 25 لـ 30 دقيقة، جولتين لـ 3 من كل تمرين، وارتاحي دقيقة بينهم."}
+function setMode(m){MODE=m;try{localStorage.setItem("gogo_mode",m)}catch(e){}
+ [].forEach.call(document.querySelectorAll("#seg button"),function(b){b.className=b.dataset.m===m?"on":""});$("mh").hidden=m!=="h";$("mg").hidden=m!=="g";stGoal();durTxt();if(DAY)renderTrain()}
+[].forEach.call(document.querySelectorAll("#seg button"),function(b){b.onclick=function(){setMode(b.dataset.m)}});setMode(MODE);[].forEach.call(document.querySelectorAll(".gx"),function(d){d.ontoggle=function(){if(d.open)[].forEach.call(document.querySelectorAll(".gx"),function(o){if(o!==d)o.open=false})}});
+function restDay(){if(!SET.trainDays||DAY.train.done.length)return"";var dw=new Date(DAY.date+"T12:00:00").getDay();if(SET.trainDays.indexOf(dw)>=0)return"";for(var i=1;i<8;i++){var d=(dw+i)%7;if(SET.trainDays.indexOf(d)>=0)return"النهارده مش يوم تمرينك، فالتمارين مقفولة. تمرينك الجاي: "+(i==1?"بكرة":"يوم "+DN[d])+". ارتاحي وكمّلي مشيك."}return""}
+function tog(id){var T=DAY.train,i=T.done.indexOf(id);T.at=T.at||{};if(i>=0){T.done.splice(i,1);delete T.at[id]}else{T.done.push(id);T.at[id]=Date.now()}saveDay();renderTrain()}
+function syncCards(){var T=DAY.train;[].forEach.call(document.querySelectorAll(".gx"),function(d){var on=T.done.indexOf(d.dataset.id)>=0;d.classList.toggle("dn",on);d.querySelector(".gdone").textContent=on?"تمام، خلصتيه (دوسي لو عايزة تلغي)":"خلصت التمرين ده"})}
+[].forEach.call(document.querySelectorAll(".gdone"),function(b){b.onclick=function(){tog(b.closest(".gx").dataset.id)}});
+function renderTrain(){var T=DAY.train;if(!AM&&T.done.length){AM=1;var hg=0,hh=0;T.done.forEach(function(d){EX.forEach(function(e){if(e[0]===d){if(e[2]==="g")hg=1;if(e[2]==="h")hh=1}})});var tg=hg&&!hh?"g":hh&&!hg?"h":MODE;if(tg!==MODE){setMode(tg);return}}
+stGoal();var rd=restDay();$("lk").hidden=!rd;$("tw").hidden=!!rd;$("lkt").textContent=rd;
+ syncCards();
+ $("tmin").value=T.min||"";$("stp").value=DAY.steps||"";
+ var wk=Object.keys(WKD).length+(T.done.length?1:0),n=T.done.length;
+ $("tcheer").textContent=schTxt()+(n?"عملتي "+n+" تمرين النهارده، برافو عليكي. ":"لسه ماسجلتيش تمرين النهارده. ")+"جلسات الأسبوع ده: "+wk+" من 3"+(wk>=3?" وده الهدف اتحقق!":".");
+ stMsg()}
+function stMsg(){var s=DAY.steps||0;$("stmsg").textContent=!s?"":s<3000?"ولا يهمك، 10 دقايق مشي دلوقتي هتفرق.":s<SET.stepsGoal?"كويس، فاضل شوية للهدف.":"وصلتي للهدف، برافو!"}
+function bindTrain(){$("tmin").onchange=function(){DAY.train.min=Math.max(0,Math.min(300,Math.round(+this.value)||0));saveDay()};
+ $("stsave").onclick=function(){DAY.steps=Math.max(0,Math.min(60000,Math.round(+$("stp").value)||0));DAY.stepsAt=Date.now();saveDay();stMsg()}}
+function pullAll(){
+ DB.collection("days").where("date",">=",isoAgo(6)).get().then(function(q){WKD={};q.forEach(function(d){var r=d.data();if(r.date!==dayKey()&&r.train&&r.train.done&&r.train.done.length)WKD[r.date]=1});renderTrain()}).catch(function(){});
+ DB.collection("days").doc(dayKey()).get().then(function(d){if(d.exists)DAY=normDay(d.data());else saveDay();
+  DB.collection("weights").get().then(function(qs){var first=localStorage.getItem("gogo_synced")!=="1",rem={},legacy=W.filter(function(x){return!x.t});
+   qs.forEach(function(d){var r=d.data();if(r&&r.t&&typeof r.v==="number")rem[r.t]={t:r.t,v:r.v}});
+   if(first)W.forEach(function(x){if(x.t&&!rem[x.t]){rem[x.t]={t:x.t,v:x.v};syncW(x)}});
+   W=legacy.concat(Object.keys(rem).sort().map(function(t){return rem[t]}));saveW();try{localStorage.setItem("gogo_synced","1")}catch(e){}
+   refreshAll();startWatch()}).catch(function(){refreshAll();startWatch()})}).catch(function(){})}
+if(AUTH){if(HER_PIN)$("login").hidden=true;AUTH.onAuthStateChanged(function(u){CLOUD=!!u;$("login").hidden=CLOUD||(!!HER_PIN&&!SIGNFAIL);upd();if(u)pullAll();else if(HER_PIN&&!SIGNFAIL)AUTH.signInWithEmailAndPassword(ACC,"gogo-"+HER_PIN).catch(function(){SIGNFAIL=true;$("login").hidden=false})});
+ $("lgo").onclick=function(){var er=$("lerr");er.hidden=true;AUTH.signInWithEmailAndPassword(ACC,"gogo-"+$("pw").value).catch(function(){er.textContent="الرقم السري غلط";er.hidden=false;$("pw").value=""})};
+ $("pw").oninput=function(){if(this.value.length===4)$("lgo").onclick()}}
+document.addEventListener("visibilitychange",function(){if(!document.hidden)chkDay()});
+upd();loadSet();loadMeals();DAY=loadLocalDay();restorePicks();bfBind();bindTrain();render(false);renderWater();renderTrain();showMsg();checkSetup();setInterval(chkDay,60000);pill(document.querySelector("nav button.on"));
+</script>
+</body>
+</html>
